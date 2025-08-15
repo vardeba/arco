@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar" role="banner">
+      <h1 id="titulo-jogo" class="sr-only">Arco Educação - Jogos</h1>
+      <div class="topbar-actions">
+        <button
+          id="btn-contraste"
+          aria-pressed="false"
+          title="Alternar alto contraste"
+        >
+          Alto contraste
+        </button>
+      </div>
+    </header>
+
+    <main
+      id="tela-inicial"
+      class="tela"
+      role="main"
+      aria-labelledby="titulo-inicial"
+    >
+      <h2 id="titulo-inicial" class="title"></h2>
+      <p class="subtitle">
+        Associe corretamente as descrições aos seus respectivos alvos.
+      </p>
+      <button id="btn-iniciar" class="btn btn-primary" autofocus>
+        Iniciar
+      </button>
+      <div class="help">
+        <details>
+          <summary style="cursor: pointer">
+            Acessibilidade (como jogar pelo teclado)
+          </summary>
+          <p>
+            Use <kbd>Tab</kbd> para navegar. Pressione <kbd>Enter</kbd> em uma
+            descrição para selecioná-la, depois <kbd>Enter</kbd> no alvo correto
+            para soltar. Pressione <kbd>Esc</kbd> para cancelar a seleção.
+          </p>
+        </details>
+      </div>
+    </main>
+
+    <section
+      id="tela-jogo"
+      class="tela escondido"
+      aria-labelledby="titulo-jogo-secao"
+    >
+      <div class="hud" role="status" aria-live="polite">
+        <div id="pontuacao" class="pill">
+          Pontuação: <strong id="pontos">0</strong>
+        </div>
+        <div id="tempo" class="pill" title="Tempo restante">
+          ⏱️ <strong id="tempo-restante">60</strong>s
+        </div>
+        <button
+          id="btn-reiniciar-meio"
+          class="btn btn-ghost"
+          title="Reiniciar jogo (reinicia o tempo)"
+        >
+          Reiniciar
+        </button>
+      </div>
+
+      <h2 id="titulo-jogo-secao" class="sr-only">Jogo</h2>
+
+      <div class="board">
+        <div
+          class="area-alvos"
+          id="alvos"
+          aria-label="Alvos (etapas)"
+          role="list"
+        ></div>
+        <div
+          class="area-opcoes"
+          id="opcoes"
+          aria-label="Descrições"
+          role="list"
+        ></div>
+      </div>
+    </section>
+
+    <section
+      id="tela-final"
+      class="tela escondido"
+      aria-labelledby="titulo-final"
+    >
+      <h2 id="titulo-final" class="title">Parabéns! 🎉</h2>
+      <p class="subtitle">Você concluiu o jogo.</p>
+      <p class="score">Sua pontuação: <strong id="pontuacao-final"></strong></p>
+      <div class="actions">
+        <button id="btn-jogar-novamente" class="btn btn-primary">
+          Jogar novamente
+        </button>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
